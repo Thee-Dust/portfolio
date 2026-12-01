@@ -1,0 +1,38 @@
+.site {
+  min-height: 100svh;
+}
+
+.site__main {
+  min-height: 100svh;
+}
+
+.foundation {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding-block: var(--space-3xl);
+}
+
+.foundation .container {
+  text-align: center;
+}
+
+.foundation h1 {
+  margin-block: var(--space-sm);
+  font-size: clamp(3rem, 11vw, 7.5rem);
+}
+
+.foundation__role {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: clamp(0.875rem, 2vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.foundation__status {
+  max-width: 34rem;
+  margin: var(--space-xl) auto 0;
+  color: var(--color-text-muted);
+}
