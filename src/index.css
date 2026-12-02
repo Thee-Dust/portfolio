@@ -1,0 +1,207 @@
+:root {
+  color-scheme: dark;
+
+  --color-background: #0c0e13;
+  --color-surface: #13161e;
+  --color-surface-raised: #191d27;
+  --color-text: #f2f4f8;
+  --color-text-muted: #a5abba;
+  --color-border: #292e3a;
+  --color-accent: #9aa8ff;
+  --color-accent-strong: #b6c0ff;
+  --color-focus: #c7ceff;
+  --color-selection: rgba(154, 168, 255, 0.28);
+
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: clamp(4.5rem, 10vw, 8rem);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --shadow-raised: 0 1.5rem 4rem rgba(0, 0, 0, 0.24);
+  --content-width: 72rem;
+  --content-gutter: clamp(1.25rem, 4vw, 3rem);
+  --transition-fast: 160ms ease;
+
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --color-background: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-surface-raised: #eeece6;
+  --color-text: #17191f;
+  --color-text-muted: #5e6470;
+  --color-border: #d9d6ce;
+  --color-accent: #4a59c7;
+  --color-accent-strong: #3443ab;
+  --color-focus: #3443ab;
+  --color-selection: rgba(74, 89, 199, 0.2);
+  --shadow-raised: 0 1.5rem 4rem rgba(33, 36, 44, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 20rem;
+  background: var(--color-background);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 20rem;
+  min-height: 100svh;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+body,
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-block-start: 0;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-text);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 8vw, 6.5rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+h3 {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+p {
+  margin-block-end: 1em;
+}
+
+a {
+  color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--color-accent-strong);
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--color-selection);
+}
+
+:focus-visible {
+  outline: 0.1875rem solid var(--color-focus);
+  outline-offset: 0.25rem;
+}
+
+.container {
+  width: min(100% - (var(--content-gutter) * 2), var(--content-width));
+  margin-inline: auto;
+}
+
+.eyebrow {
+  margin-block-end: var(--space-sm);
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  inset: var(--space-md) auto auto var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  background: var(--color-text);
+  color: var(--color-background);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--space-xl)));
+  transition: transform var(--transition-fast);
+}
+
+.skip-link:focus {
+  color: var(--color-background);
+  transform: translateY(0);
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --content-gutter: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
